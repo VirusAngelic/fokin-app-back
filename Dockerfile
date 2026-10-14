@@ -1,4 +1,4 @@
-FROM node:20.17.0 AS base
+FROM node:20.19.5 AS base
 LABEL authors="virus"
 
 #Stage 1: Install dependencies
@@ -17,9 +17,11 @@ RUN corepack enable yarn && yarn run build
 #Stage 3: Production image
 FROM node:current-alpine AS prod
 WORKDIR /app
+ENV NODE_ENV=release
+COPY release.env /app
 COPY --from=builder /home/node_modules ./node_modules
 COPY --from=builder /home/dist /app
 
 EXPOSE 3000
 
-CMD ["node", "main"]
+CMD ["node", "src/main"]
