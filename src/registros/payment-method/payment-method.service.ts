@@ -6,7 +6,6 @@ import {
   PaymentMethodDocument,
 } from '@/registros/payment-method/schema/payment-method.schema';
 import { Model } from 'mongoose';
-import { PaymentMethodResponse } from '@shared/response';
 
 @Injectable()
 export class PaymentMethodService {
@@ -15,54 +14,24 @@ export class PaymentMethodService {
     private readonly paymentMethodModel: Model<PaymentMethodDocument>,
   ) {}
 
-  /**
-   * Create a payment method
-   * @param addPaymentMethod
-   */
   async createPaymentMethod(addPaymentMethod: AddPaymentMethodDto) {
-    const createdPaymentMethod = await this.paymentMethodModel.create(
-      addPaymentMethod,
-    );
-    const bodyResponse = new PaymentMethodResponse();
-    if (createdPaymentMethod === null) {
-      bodyResponse.message = 'Error creating payment method';
-      bodyResponse.data = null;
-      bodyResponse.status = 500;
-    } else {
-      bodyResponse.status = 201;
-      bodyResponse.data = createdPaymentMethod.id;
-      bodyResponse.message = 'Created payment method successfully';
-    }
-    return bodyResponse;
+    const createdPaymentMethod =
+      await this.paymentMethodModel.create(addPaymentMethod);
+    return createdPaymentMethod;
   }
 
   async getAllPaymentMethods() {
     const paymentMethods = await this.paymentMethodModel.find();
-    const bodyResponse = new PaymentMethodResponse();
-    if (paymentMethods === null) {
-      bodyResponse.message = 'Error getting payment methods';
-      bodyResponse.data = null;
-      bodyResponse.status = 500;
-    } else {
-      bodyResponse.message = 'Payment methods obtained successfully';
-      bodyResponse.data = paymentMethods;
-      bodyResponse.status = 200;
-    }
-
-    return bodyResponse;
+    return paymentMethods;
   }
 
   async deletePaymentMethod(id: string) {
     const deletedPaymentMethod = await this.paymentMethodModel
       .findByIdAndDelete(id)
       .exec();
-    const bodyResponse = new PaymentMethodResponse();
     if (deletedPaymentMethod === null) {
-      bodyResponse.message = 'Error deleting payment method';
-      bodyResponse.data = null;
-      bodyResponse.status = 500;
-    } else {
+      throw new Error(`Payment method with id ${id} not found`);
     }
-    return bodyResponse;
+    return deletedPaymentMethod;
   }
 }

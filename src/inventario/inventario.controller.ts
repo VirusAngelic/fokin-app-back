@@ -6,40 +6,55 @@ import {
   Patch,
   Param,
   Delete,
+  HttpException,
+  HttpStatus,
+  Query,
 } from '@nestjs/common';
-import { InventarioService } from './inventario.service';
-import { RegisterSaleDto } from './dto/register-sale.dto';
-import { UpdateInventarioDto } from './dto/update-inventario.dto';
+import { InventarioService as InventoryService } from './inventario.service';
+import { ProductDto } from './dto/product.dto';
 
-@Controller('inventario')
-export class InventarioController {
-  constructor(private readonly inventarioService: InventarioService) {}
+@Controller('inventory')
+export class InventoryController {
+  constructor(private readonly inventoryService: InventoryService) {}
 
-  @Post()
-  create(@Body() createInventarioDto: RegisterSaleDto) {
-    return this.inventarioService.create(createInventarioDto);
+  @Post('/add')
+  async registerProduct(@Body() registerProduct: ProductDto) {
+    try {
+      return await this.inventoryService.registerProduct(registerProduct);
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error creating product',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 
   @Get()
   findAll() {
-    return this.inventarioService.findAll();
+    return this.inventoryService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.inventarioService.findOne(+id);
+  findOne(@Query('id') id: string) {
+    const product = this.inventoryService.findOne(id);
+    if (!product) {
+      throw new HttpException('Product not found', HttpStatus.NOT_FOUND);
+    }
+    return product;
   }
 
   @Patch(':id')
-  update(
-    @Param('id') id: string,
-    @Body() updateInventarioDto: UpdateInventarioDto,
-  ) {
-    return this.inventarioService.update(+id, updateInventarioDto);
+  update(@Param('id') id: string, @Body() updateInventoryDto: ProductDto) {
+    return this.inventoryService.update(+id, updateInventoryDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.inventarioService.remove(+id);
+    return this.inventoryService.remove(+id);
+  }
+
+  @Post(':id/generateQrCode')
+  generateQrCode(@Param('id') id: string) {
+    return this.inventoryService.generateQrCode(id);
   }
 }

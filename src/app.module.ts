@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { RegistrosModule } from '@/registros/registros.module';
 import { InventarioModule } from '@/inventario/inventario.module';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -31,6 +36,8 @@ import * as process from 'node:process';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AppMiddleware).forRoutes(':splat*');
+    consumer
+      .apply(AppMiddleware)
+      .forRoutes({ path: '/*splat', method: RequestMethod.ALL });
   }
 }

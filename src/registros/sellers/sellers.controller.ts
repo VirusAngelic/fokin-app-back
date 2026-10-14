@@ -1,4 +1,13 @@
-import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpException,
+  HttpStatus,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { SellersService } from './sellers.service';
 import { AddSellerDto } from '@/registros/sellers/dto/add-seller.dto';
 
@@ -7,15 +16,36 @@ export class SellersController {
   constructor(private readonly sellersService: SellersService) {}
 
   @Post('/add')
-  addSeller(@Body() addSellerDto: AddSellerDto) {
-    return this.sellersService.createSeller(addSellerDto);
+  async addSeller(@Body() addSellerDto: AddSellerDto) {
+    try {
+      return await this.sellersService.createSeller(addSellerDto);
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error creating seller',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
   @Get()
-  getAllSellers() {
-    return this.sellersService.getAllSellers();
+  async getAllSellers() {
+    try {
+      return await this.sellersService.getAllSellers();
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error getting sellers',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
   @Delete('/delete')
-  removeSeller(@Query('id') id: string) {
-    return this.sellersService.deleteSeller(id);
+  async removeSeller(@Query('id') id: string) {
+    try {
+      return await this.sellersService.deleteSeller(id);
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error deleting seller',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 }

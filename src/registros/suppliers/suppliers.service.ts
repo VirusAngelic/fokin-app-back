@@ -6,7 +6,6 @@ import {
 } from '@/registros/suppliers/schema/suppliers.schema';
 import { Model } from 'mongoose';
 import { AddSupplierDto } from '@/registros/suppliers/dto/add-supplier.dto';
-import { SuppliersResponse } from '@shared/response/suppliers.response';
 
 @Injectable()
 export class SuppliersService {
@@ -15,22 +14,19 @@ export class SuppliersService {
     private readonly suppliersModel: Model<SuppliersDocument>,
   ) {}
 
-  async createSupplier(
-    addSupplierDto: AddSupplierDto,
-  ): Promise<SuppliersResponse> {
+  async createSupplier(addSupplierDto: AddSupplierDto) {
+    console.log(addSupplierDto);
     const createSupplier = await this.suppliersModel.create(addSupplierDto);
-    const bodyResponse: SuppliersResponse = new SuppliersResponse();
+    return createSupplier;
+  }
 
-    if (createSupplier === null) {
-      bodyResponse.status = 500;
-      bodyResponse.message = 'Error creating supplier';
-      bodyResponse.data = null;
-    } else {
-      bodyResponse.status = 201;
-      bodyResponse.message = 'Supplier created successfully';
-      bodyResponse.data = createSupplier.id;
-    }
+  async deleteSupplier(id: string): Promise<string> {
+    const supplier = await this.suppliersModel.findByIdAndDelete(id).exec();
+    return supplier.id;
+  }
 
-    return bodyResponse;
+  async getAllSuppliers() {
+    const suppliers = await this.suppliersModel.find();
+    return suppliers;
   }
 }

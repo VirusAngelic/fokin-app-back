@@ -1,0 +1,10 @@
+{
+  "workflow": "speckit",
+  "specName": "001-remove-centralized-responses",
+  "branch": "001-remove-centralized-responses",
+  "selectedAt": "2026-10-07T18:10:51.265Z",
+  "currentStep": "specify",
+  "status": "draft",
+  "history": [],
+  "telemetryInstanceId": "f27f9334-7be2-4042-ba88-b71200233d31"
+}

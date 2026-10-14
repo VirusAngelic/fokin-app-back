@@ -1,7 +1,6 @@
 import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common';
 import { ClassificationsService } from './classifications.service';
 import { AddClassificationDto } from '@/registros/classifications/dto';
-import { ClassificationResponse } from '@shared/response/classification.response';
 
 @Controller('classifications')
 export class ClassificationsController {
@@ -22,9 +21,7 @@ export class ClassificationsController {
   }
 
   @Delete('/delete')
-  removeClassification(
-    @Query('id') id: string,
-  ): Promise<ClassificationResponse> {
+  removeClassification(@Query('id') id: string) {
     return this.classificationsService.deleteClassification(id);
   }
 }

@@ -7,9 +7,6 @@ export class AddBrandDto {
   @IsString()
   name: string;
 
-  @IsString()
-  sub_brand: string;
-
   @IsUrl()
   website: string;
 }

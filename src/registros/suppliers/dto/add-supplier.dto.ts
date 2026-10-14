@@ -7,7 +7,7 @@ export class AddSupplierDto {
   @IsString()
   address: string;
 
-  phoneNumbers: PhoneNumbers;
+  phoneNumbers: PhoneNumbers[];
 }
 
 class PhoneNumbers {
@@ -15,5 +15,5 @@ class PhoneNumbers {
   number: string;
 
   @IsString()
-  labels: string;
+  label: string;
 }

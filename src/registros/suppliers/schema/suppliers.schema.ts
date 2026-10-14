@@ -8,10 +8,10 @@ class PhoneNumbers {
   number: string;
 
   @Prop()
-  labels: string;
+  label: string;
 }
 
-@Schema()
+@Schema({ versionKey: false })
 export class Suppliers {
   @Prop()
   name: string;
@@ -20,6 +20,6 @@ export class Suppliers {
   address: string;
 
   @Prop({ type: [PhoneNumbers] })
-  numbers: Array<PhoneNumbers>;
+  phoneNumbers: Array<PhoneNumbers>;
 }
 export const SuppliersSchema = SchemaFactory.createForClass(Suppliers);
