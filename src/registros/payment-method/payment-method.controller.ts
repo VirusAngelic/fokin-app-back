@@ -6,7 +6,7 @@ import {
   HttpException,
   HttpStatus,
   Post,
-  Query,
+  Query
 } from '@nestjs/common';
 import { PaymentMethodService } from './payment-method.service';
 import { AddPaymentMethodDto } from '@/registros/payment-method/dto';
@@ -19,12 +19,12 @@ export class PaymentMethodController {
   async addPayment(@Body() createPaymentMethod: AddPaymentMethodDto) {
     try {
       return await this.paymentMethodService.createPaymentMethod(
-        createPaymentMethod,
+        createPaymentMethod
       );
     } catch (error) {
       throw new HttpException(
         error.message || 'Error creating payment method',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }
@@ -36,7 +36,7 @@ export class PaymentMethodController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error getting payment methods',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }
@@ -48,7 +48,7 @@ export class PaymentMethodController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error deleting payment method',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import {
   Classification,
-  ClassificationDocument,
+  ClassificationDocument
 } from '@/registros/classifications/schema/classification.schema';
 import { Model } from 'mongoose';
 import { AddClassificationDto } from '@/registros/classifications/dto';
@@ -11,7 +11,7 @@ import { AddClassificationDto } from '@/registros/classifications/dto';
 export class ClassificationsService {
   constructor(
     @InjectModel(Classification.name)
-    private readonly classificationModel: Model<ClassificationDocument>,
+    private readonly classificationModel: Model<ClassificationDocument>
   ) {}
 
   async createClassification(addClassificationDto: AddClassificationDto) {

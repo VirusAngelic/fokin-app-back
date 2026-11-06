@@ -8,7 +8,7 @@ import { GenerateProductQrCode } from './generators/codes-generator';
 @Injectable()
 export class InventarioService {
   constructor(
-    @InjectModel(Product.name) private productoModel: Model<ProductDocument>,
+    @InjectModel(Product.name) private productoModel: Model<ProductDocument>
   ) {}
 
   async registerProduct(registerProduct: ProductDto) {
@@ -37,9 +37,9 @@ export class InventarioService {
     const product = await this.productoModel.findByIdAndUpdate(
       id,
       {
-        qrcode: await GenerateProductQrCode({ id }),
+        qrcode: await GenerateProductQrCode({ id })
       },
-      { new: true, runValidators: true },
+      { new: true, runValidators: true }
     );
     return product;
   }

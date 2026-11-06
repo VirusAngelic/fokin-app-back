@@ -2,24 +2,27 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import {
   FastifyAdapter,
-  NestFastifyApplication,
+  NestFastifyApplication
 } from '@nestjs/platform-fastify';
 import { ConfigService } from '@nestjs/config';
+import { ValidationPipe } from '@nestjs/common';
 
 const corsConfig = {
-  origin: '*',
+  origin: process.env.FRONTEND_URL,
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-  preflightContinue: false,
   optionsSuccessStatus: 204,
-  credentials: true,
+  credentials: true
 };
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter(),
-    { logger: ['error', 'warn', 'log', 'debug'] },
+    { logger: ['error', 'warn', 'log', 'debug'] }
   );
+
+  // Lets onModuleDestroy run on SIGINT/SIGTERM so open SSE streams close
+  app.enableShutdownHooks();
 
   //Getting env variables
   const configService = app.get(ConfigService);
@@ -30,6 +33,13 @@ async function bootstrap() {
 
   //Configuring the cors and listening to the app
   app.enableCors(corsConfig);
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true
+    })
+  );
   await app.listen(PORT, ADDRESS);
 }
 bootstrap();

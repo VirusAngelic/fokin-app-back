@@ -5,6 +5,6 @@ export const configureEnv = () => ({
   address: process.env.APP_ADDRESS,
   database: {
     mongoAddress: process.env.DATABASE_ADDRESS,
-    mongoPort: parseInt(process.env.DATABASE_PORT, 10),
-  },
+    mongoPort: parseInt(process.env.DATABASE_PORT, 10)
+  }
 });

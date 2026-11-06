@@ -7,14 +7,14 @@ describe('BrandsController', () => {
   const brandsService = {
     createBrand: jest.fn(),
     getAllBrands: jest.fn(),
-    deleteBrand: jest.fn(),
+    deleteBrand: jest.fn()
   };
 
   beforeEach(async () => {
     jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [BrandsController],
-      providers: [{ provide: BrandsService, useValue: brandsService }],
+      providers: [{ provide: BrandsService, useValue: brandsService }]
     }).compile();
 
     controller = module.get<BrandsController>(BrandsController);

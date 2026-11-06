@@ -7,7 +7,7 @@ describe('ClassificationsController', () => {
   const classificationsService = {
     createClassification: jest.fn(),
     getAllClassifications: jest.fn(),
-    deleteClassification: jest.fn(),
+    deleteClassification: jest.fn()
   };
 
   beforeEach(async () => {
@@ -15,12 +15,12 @@ describe('ClassificationsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ClassificationsController],
       providers: [
-        { provide: ClassificationsService, useValue: classificationsService },
-      ],
+        { provide: ClassificationsService, useValue: classificationsService }
+      ]
     }).compile();
 
     controller = module.get<ClassificationsController>(
-      ClassificationsController,
+      ClassificationsController
     );
   });
 
@@ -33,7 +33,7 @@ describe('ClassificationsController', () => {
     classificationsService.createClassification.mockResolvedValue(created);
 
     const result = await controller.addClassification({
-      name: 'Electronics',
+      name: 'Electronics'
     } as any);
 
     expect(result).toBe(created);
@@ -42,7 +42,7 @@ describe('ClassificationsController', () => {
   it('getAllClassification returns the service result directly', async () => {
     const classifications = [{ _id: '1' }];
     classificationsService.getAllClassifications.mockResolvedValue(
-      classifications,
+      classifications
     );
 
     const result = await controller.getAllClassification();

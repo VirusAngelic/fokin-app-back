@@ -8,7 +8,7 @@ describe('BrandsService', () => {
   const brandModel = {
     create: jest.fn(),
     find: jest.fn(),
-    findByIdAndDelete: jest.fn(),
+    findByIdAndDelete: jest.fn()
   };
 
   beforeEach(async () => {
@@ -16,8 +16,8 @@ describe('BrandsService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         BrandsService,
-        { provide: getModelToken(Brand.name), useValue: brandModel },
-      ],
+        { provide: getModelToken(Brand.name), useValue: brandModel }
+      ]
     }).compile();
 
     service = module.get<BrandsService>(BrandsService);
@@ -50,7 +50,7 @@ describe('BrandsService', () => {
   it('deleteBrand returns the deleted document directly, without __v (versionKey: false)', async () => {
     const deletedBrand = { _id: '1', name: 'Acme' };
     brandModel.findByIdAndDelete.mockReturnValue({
-      exec: jest.fn().mockResolvedValue(deletedBrand),
+      exec: jest.fn().mockResolvedValue(deletedBrand)
     });
 
     const result = await service.deleteBrand('1');

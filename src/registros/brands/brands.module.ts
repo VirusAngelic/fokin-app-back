@@ -8,7 +8,7 @@ import { Brand, BrandSchema } from '@/registros/brands/schema/brand.schema';
   controllers: [BrandsController],
   providers: [BrandsService],
   imports: [
-    MongooseModule.forFeature([{ name: Brand.name, schema: BrandSchema }]),
-  ],
+    MongooseModule.forFeature([{ name: Brand.name, schema: BrandSchema }])
+  ]
 })
 export class BrandsModule {}

@@ -8,14 +8,14 @@ describe('SellersController', () => {
   const sellersService = {
     createSeller: jest.fn(),
     getAllSellers: jest.fn(),
-    deleteSeller: jest.fn(),
+    deleteSeller: jest.fn()
   };
 
   beforeEach(async () => {
     jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [SellersController],
-      providers: [{ provide: SellersService, useValue: sellersService }],
+      providers: [{ provide: SellersService, useValue: sellersService }]
     }).compile();
 
     controller = module.get<SellersController>(SellersController);
@@ -38,7 +38,7 @@ describe('SellersController', () => {
     sellersService.createSeller.mockRejectedValue(new Error('boom'));
 
     await expect(controller.addSeller({} as any)).rejects.toThrow(
-      HttpException,
+      HttpException
     );
     try {
       await controller.addSeller({} as any);
@@ -67,11 +67,11 @@ describe('SellersController', () => {
 
   it('removeSeller throws a real HttpException when the id does not exist', async () => {
     sellersService.deleteSeller.mockRejectedValue(
-      new Error('Seller with id missing-id not found'),
+      new Error('Seller with id missing-id not found')
     );
 
     await expect(controller.removeSeller('missing-id')).rejects.toThrow(
-      HttpException,
+      HttpException
     );
   });
 });

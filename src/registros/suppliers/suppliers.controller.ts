@@ -7,7 +7,7 @@ import {
   HttpException,
   HttpStatus,
   Post,
-  Query,
+  Query
 } from '@nestjs/common';
 import { SuppliersService } from './suppliers.service';
 import { AddSupplierDto } from '@/registros/suppliers/dto/add-supplier.dto';
@@ -24,7 +24,7 @@ export class SuppliersController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error creating supplier',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }

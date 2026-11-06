@@ -18,14 +18,14 @@ export class Product {
   @Prop({
     type: MongooseSchema.Types.ObjectId,
     ref: 'Classification',
-    isRequired: true,
+    isRequired: true
   })
   classification: Classification | ObjectId;
 
   @Prop({
     type: MongooseSchema.Types.ObjectId,
     ref: 'Suppliers',
-    isRequired: true,
+    isRequired: true
   })
   supplier: Suppliers | ObjectId;
 

@@ -8,7 +8,7 @@ import {
   Delete,
   HttpException,
   HttpStatus,
-  Query,
+  Query
 } from '@nestjs/common';
 import { InventarioService as InventoryService } from './inventario.service';
 import { ProductDto } from './dto/product.dto';
@@ -24,7 +24,7 @@ export class InventoryController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error creating product',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }

@@ -8,7 +8,7 @@ describe('PaymentMethodService', () => {
   const paymentMethodModel = {
     create: jest.fn(),
     find: jest.fn(),
-    findByIdAndDelete: jest.fn(),
+    findByIdAndDelete: jest.fn()
   };
 
   beforeEach(async () => {
@@ -18,9 +18,9 @@ describe('PaymentMethodService', () => {
         PaymentMethodService,
         {
           provide: getModelToken(PaymentMethod.name),
-          useValue: paymentMethodModel,
-        },
-      ],
+          useValue: paymentMethodModel
+        }
+      ]
     }).compile();
 
     service = module.get<PaymentMethodService>(PaymentMethodService);
@@ -54,7 +54,7 @@ describe('PaymentMethodService', () => {
   it('deletePaymentMethod returns the deleted document when found', async () => {
     const deleted = { _id: '1' };
     paymentMethodModel.findByIdAndDelete.mockReturnValue({
-      exec: jest.fn().mockResolvedValue(deleted),
+      exec: jest.fn().mockResolvedValue(deleted)
     });
 
     const result = await service.deletePaymentMethod('1');
@@ -64,7 +64,7 @@ describe('PaymentMethodService', () => {
 
   it('deletePaymentMethod throws when the id does not exist, instead of returning an empty/{status:500} body', async () => {
     paymentMethodModel.findByIdAndDelete.mockReturnValue({
-      exec: jest.fn().mockResolvedValue(null),
+      exec: jest.fn().mockResolvedValue(null)
     });
 
     await expect(service.deletePaymentMethod('missing-id')).rejects.toThrow();

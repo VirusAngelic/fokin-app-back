@@ -8,7 +8,7 @@ describe('SellersService', () => {
   const sellerModel = {
     create: jest.fn(),
     find: jest.fn(),
-    findByIdAndDelete: jest.fn(),
+    findByIdAndDelete: jest.fn()
   };
 
   beforeEach(async () => {
@@ -16,8 +16,8 @@ describe('SellersService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         SellersService,
-        { provide: getModelToken(Seller.name), useValue: sellerModel },
-      ],
+        { provide: getModelToken(Seller.name), useValue: sellerModel }
+      ]
     }).compile();
 
     service = module.get<SellersService>(SellersService);

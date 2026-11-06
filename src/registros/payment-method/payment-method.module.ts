@@ -4,16 +4,16 @@ import { PaymentMethodController } from './payment-method.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import {
   PaymentMethod,
-  PaymentMethodSchema,
+  PaymentMethodSchema
 } from '@/registros/payment-method/schema/payment-method.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: PaymentMethod.name, schema: PaymentMethodSchema },
-    ]),
+      { name: PaymentMethod.name, schema: PaymentMethodSchema }
+    ])
   ],
   controllers: [PaymentMethodController],
-  providers: [PaymentMethodService],
+  providers: [PaymentMethodService]
 })
 export class PaymentMethodModule {}

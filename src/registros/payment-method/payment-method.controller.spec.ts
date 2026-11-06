@@ -8,7 +8,7 @@ describe('PaymentMethodController', () => {
   const paymentMethodService = {
     createPaymentMethod: jest.fn(),
     getAllPaymentMethods: jest.fn(),
-    deletePaymentMethod: jest.fn(),
+    deletePaymentMethod: jest.fn()
   };
 
   beforeEach(async () => {
@@ -16,8 +16,8 @@ describe('PaymentMethodController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PaymentMethodController],
       providers: [
-        { provide: PaymentMethodService, useValue: paymentMethodService },
-      ],
+        { provide: PaymentMethodService, useValue: paymentMethodService }
+      ]
     }).compile();
 
     controller = module.get<PaymentMethodController>(PaymentMethodController);
@@ -38,11 +38,11 @@ describe('PaymentMethodController', () => {
 
   it('addPayment throws a real HttpException when the service fails, instead of a 200/201 with status:500 in the body', async () => {
     paymentMethodService.createPaymentMethod.mockRejectedValue(
-      new Error('boom'),
+      new Error('boom')
     );
 
     await expect(controller.addPayment({} as any)).rejects.toThrow(
-      HttpException,
+      HttpException
     );
     try {
       await controller.addPayment({} as any);
@@ -71,11 +71,11 @@ describe('PaymentMethodController', () => {
 
   it('removePayment throws a real HttpException when the id does not exist', async () => {
     paymentMethodService.deletePaymentMethod.mockRejectedValue(
-      new Error('Payment method with id missing-id not found'),
+      new Error('Payment method with id missing-id not found')
     );
 
     await expect(controller.removePayment('missing-id')).rejects.toThrow(
-      HttpException,
+      HttpException
     );
   });
 });

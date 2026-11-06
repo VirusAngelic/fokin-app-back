@@ -7,7 +7,7 @@ import { AddBrandDto } from '@/registros/brands/dto';
 @Injectable()
 export class BrandsService {
   constructor(
-    @InjectModel(Brand.name) private readonly brandModel: Model<BrandDocument>,
+    @InjectModel(Brand.name) private readonly brandModel: Model<BrandDocument>
   ) {}
 
   async createBrand(addBrandDto: AddBrandDto) {

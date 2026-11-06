@@ -9,7 +9,7 @@ describe('InventarioService', () => {
     create: jest.fn(),
     find: jest.fn(),
     findById: jest.fn(),
-    findByIdAndUpdate: jest.fn(),
+    findByIdAndUpdate: jest.fn()
   };
 
   beforeEach(async () => {
@@ -17,8 +17,8 @@ describe('InventarioService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         InventarioService,
-        { provide: getModelToken(Product.name), useValue: productoModel },
-      ],
+        { provide: getModelToken(Product.name), useValue: productoModel }
+      ]
     }).compile();
 
     service = module.get<InventarioService>(InventarioService);

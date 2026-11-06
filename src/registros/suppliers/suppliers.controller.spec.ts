@@ -7,14 +7,14 @@ describe('SuppliersController', () => {
   const suppliersService = {
     createSupplier: jest.fn(),
     deleteSupplier: jest.fn(),
-    getAllSuppliers: jest.fn(),
+    getAllSuppliers: jest.fn()
   };
 
   beforeEach(async () => {
     jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [SuppliersController],
-      providers: [{ provide: SuppliersService, useValue: suppliersService }],
+      providers: [{ provide: SuppliersService, useValue: suppliersService }]
     }).compile();
 
     controller = module.get<SuppliersController>(SuppliersController);
@@ -29,7 +29,7 @@ describe('SuppliersController', () => {
     suppliersService.createSupplier.mockResolvedValue(created);
 
     const result = await controller.addSuppliers({
-      name: 'Acme Supplies',
+      name: 'Acme Supplies'
     } as any);
 
     expect(result).toBe(created);

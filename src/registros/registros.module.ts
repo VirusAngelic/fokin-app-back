@@ -4,7 +4,7 @@ import { RegistrosController } from './registros.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import {
   Classification,
-  ClassificationSchema,
+  ClassificationSchema
 } from '@/registros/classifications/schema/classification.schema';
 import { PaymentMethodModule } from './payment-method/payment-method.module';
 import { ClassificationsModule } from './classifications/classifications.module';
@@ -15,15 +15,15 @@ import { SuppliersModule } from '@/registros/suppliers/suppliers.module';
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Classification.name, schema: ClassificationSchema },
+      { name: Classification.name, schema: ClassificationSchema }
     ]),
     PaymentMethodModule,
     ClassificationsModule,
     SellersModule,
     BrandsModule,
-    SuppliersModule,
+    SuppliersModule
   ],
   controllers: [RegistrosController],
-  providers: [RegistrosService],
+  providers: [RegistrosService]
 })
 export class RegistrosModule {}

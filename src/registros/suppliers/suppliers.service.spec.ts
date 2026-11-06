@@ -8,7 +8,7 @@ describe('SuppliersService', () => {
   const suppliersModel = {
     create: jest.fn(),
     find: jest.fn(),
-    findByIdAndDelete: jest.fn(),
+    findByIdAndDelete: jest.fn()
   };
 
   beforeEach(async () => {
@@ -16,8 +16,8 @@ describe('SuppliersService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         SuppliersService,
-        { provide: getModelToken(Suppliers.name), useValue: suppliersModel },
-      ],
+        { provide: getModelToken(Suppliers.name), useValue: suppliersModel }
+      ]
     }).compile();
 
     service = module.get<SuppliersService>(SuppliersService);
@@ -32,7 +32,7 @@ describe('SuppliersService', () => {
     suppliersModel.create.mockResolvedValue(created);
 
     const result = await service.createSupplier({
-      name: 'Acme Supplies',
+      name: 'Acme Supplies'
     } as any);
 
     expect(result).toBe(created);
@@ -50,7 +50,7 @@ describe('SuppliersService', () => {
 
   it('deleteSupplier returns the deleted document id, unchanged from before this feature', async () => {
     suppliersModel.findByIdAndDelete.mockReturnValue({
-      exec: jest.fn().mockResolvedValue({ id: '1' }),
+      exec: jest.fn().mockResolvedValue({ id: '1' })
     });
 
     const result = await service.deleteSupplier('1');

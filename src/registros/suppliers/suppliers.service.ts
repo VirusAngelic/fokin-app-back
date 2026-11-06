@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import {
   Suppliers,
-  SuppliersDocument,
+  SuppliersDocument
 } from '@/registros/suppliers/schema/suppliers.schema';
 import { Model } from 'mongoose';
 import { AddSupplierDto } from '@/registros/suppliers/dto/add-supplier.dto';
@@ -11,7 +11,7 @@ import { AddSupplierDto } from '@/registros/suppliers/dto/add-supplier.dto';
 export class SuppliersService {
   constructor(
     @InjectModel(Suppliers.name)
-    private readonly suppliersModel: Model<SuppliersDocument>,
+    private readonly suppliersModel: Model<SuppliersDocument>
   ) {}
 
   async createSupplier(addSupplierDto: AddSupplierDto) {

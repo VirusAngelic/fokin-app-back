@@ -3,7 +3,7 @@ import { AddPaymentMethodDto } from '@/registros/payment-method/dto';
 import { InjectModel } from '@nestjs/mongoose';
 import {
   PaymentMethod,
-  PaymentMethodDocument,
+  PaymentMethodDocument
 } from '@/registros/payment-method/schema/payment-method.schema';
 import { Model } from 'mongoose';
 
@@ -11,7 +11,7 @@ import { Model } from 'mongoose';
 export class PaymentMethodService {
   constructor(
     @InjectModel(PaymentMethod.name)
-    private readonly paymentMethodModel: Model<PaymentMethodDocument>,
+    private readonly paymentMethodModel: Model<PaymentMethodDocument>
   ) {}
 
   async createPaymentMethod(addPaymentMethod: AddPaymentMethodDto) {

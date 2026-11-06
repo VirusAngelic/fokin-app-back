@@ -11,14 +11,14 @@ describe('InventarioController', () => {
     findOne: jest.fn(),
     update: jest.fn(),
     remove: jest.fn(),
-    generateQrCode: jest.fn(),
+    generateQrCode: jest.fn()
   };
 
   beforeEach(async () => {
     jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [InventoryController],
-      providers: [{ provide: InventarioService, useValue: inventarioService }],
+      providers: [{ provide: InventarioService, useValue: inventarioService }]
     }).compile();
 
     controller = module.get<InventoryController>(InventoryController);
@@ -41,7 +41,7 @@ describe('InventarioController', () => {
     inventarioService.registerProduct.mockRejectedValue(new Error('boom'));
 
     await expect(controller.registerProduct({} as any)).rejects.toThrow(
-      HttpException,
+      HttpException
     );
     try {
       await controller.registerProduct({} as any);

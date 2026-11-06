@@ -6,9 +6,9 @@ import { Product, ProductSchema } from '@/inventario/schema/product.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Product.name, schema: ProductSchema }]),
+    MongooseModule.forFeature([{ name: Product.name, schema: ProductSchema }])
   ],
   controllers: [InventoryController],
-  providers: [InventarioService],
+  providers: [InventarioService]
 })
 export class InventarioModule {}

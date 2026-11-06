@@ -8,7 +8,7 @@ describe('ClassificationsService', () => {
   const classificationModel = {
     create: jest.fn(),
     find: jest.fn(),
-    findByIdAndDelete: jest.fn(),
+    findByIdAndDelete: jest.fn()
   };
 
   beforeEach(async () => {
@@ -18,9 +18,9 @@ describe('ClassificationsService', () => {
         ClassificationsService,
         {
           provide: getModelToken(Classification.name),
-          useValue: classificationModel,
-        },
-      ],
+          useValue: classificationModel
+        }
+      ]
     }).compile();
 
     service = module.get<ClassificationsService>(ClassificationsService);
@@ -35,7 +35,7 @@ describe('ClassificationsService', () => {
     classificationModel.create.mockResolvedValue(created);
 
     const result = await service.createClassification({
-      name: 'Electronics',
+      name: 'Electronics'
     } as any);
 
     expect(result).toBe(created);
@@ -54,7 +54,7 @@ describe('ClassificationsService', () => {
   it('deleteClassification returns the deleted document directly, without __v (versionKey: false)', async () => {
     const deleted = { _id: '1' };
     classificationModel.findByIdAndDelete.mockReturnValue({
-      exec: jest.fn().mockResolvedValue(deleted),
+      exec: jest.fn().mockResolvedValue(deleted)
     });
 
     const result = await service.deleteClassification('1');

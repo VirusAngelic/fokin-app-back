@@ -6,7 +6,7 @@ import {
   HttpException,
   HttpStatus,
   Post,
-  Query,
+  Query
 } from '@nestjs/common';
 import { SellersService } from './sellers.service';
 import { AddSellerDto } from '@/registros/sellers/dto/add-seller.dto';
@@ -22,7 +22,7 @@ export class SellersController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error creating seller',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }
@@ -33,7 +33,7 @@ export class SellersController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error getting sellers',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }
@@ -44,7 +44,7 @@ export class SellersController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error deleting seller',
-        HttpStatus.INTERNAL_SERVER_ERROR,
+        HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
   }

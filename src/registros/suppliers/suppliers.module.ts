@@ -4,16 +4,16 @@ import { SuppliersController } from './suppliers.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import {
   Suppliers,
-  SuppliersSchema,
+  SuppliersSchema
 } from '@/registros/suppliers/schema/suppliers.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Suppliers.name, schema: SuppliersSchema },
-    ]),
+      { name: Suppliers.name, schema: SuppliersSchema }
+    ])
   ],
   controllers: [SuppliersController],
-  providers: [SuppliersService],
+  providers: [SuppliersService]
 })
 export class SuppliersModule {}

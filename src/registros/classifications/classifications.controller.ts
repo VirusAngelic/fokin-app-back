@@ -5,13 +5,13 @@ import { AddClassificationDto } from '@/registros/classifications/dto';
 @Controller('classifications')
 export class ClassificationsController {
   constructor(
-    private readonly classificationsService: ClassificationsService,
+    private readonly classificationsService: ClassificationsService
   ) {}
 
   @Post('/add')
   addClassification(@Body() createclassificationDto: AddClassificationDto) {
     return this.classificationsService.createClassification(
-      createclassificationDto,
+      createclassificationDto
     );
   }
 
