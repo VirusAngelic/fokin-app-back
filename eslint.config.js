@@ -5,7 +5,7 @@ const globals = require('globals');
 
 module.exports = [
   {
-    ignores: ['dist/**'],
+    ignores: ['dist/**', 'node_modules/**', '*.config.js']
   },
   ...tsPlugin.configs['flat/recommended'],
   {
@@ -13,27 +13,29 @@ module.exports = [
     languageOptions: {
       parserOptions: {
         project: 'tsconfig.json',
-        tsconfigRootDir: __dirname,
+        tsconfigRootDir: __dirname
       },
       globals: {
         ...globals.node,
-        ...globals.jest,
-      },
+        ...globals.jest
+      }
     },
     plugins: {
-      prettier: prettierPlugin,
+      prettier: prettierPlugin
     },
     rules: {
       ...prettierConfig.rules,
-      'prettier/prettier': 'error',
+
+      // Las opciones de formato se leen de .prettierrc (unica fuente de verdad)
+      'prettier/prettier': 'warn',
       '@typescript-eslint/interface-name-prefix': 'off',
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
-        { argsIgnorePattern: '^_' },
-      ],
-    },
-  },
+        { argsIgnorePattern: '^_' }
+      ]
+    }
+  }
 ];

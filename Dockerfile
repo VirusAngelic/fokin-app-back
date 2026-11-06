@@ -1,4 +1,4 @@
-FROM node:20.19.5 AS base
+FROM node:22.23.4 AS base
 LABEL authors="virus"
 
 #Stage 1: Install dependencies
@@ -15,7 +15,7 @@ COPY . .
 RUN corepack enable yarn && yarn run build
 
 #Stage 3: Production image
-FROM node:current-alpine AS prod
+FROM node:22.23.4 AS prod
 WORKDIR /app
 ENV NODE_ENV=release
 COPY release.env /app
