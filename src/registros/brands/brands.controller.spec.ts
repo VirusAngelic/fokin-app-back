@@ -7,6 +7,7 @@ describe('BrandsController', () => {
   const brandsService = {
     createBrand: jest.fn(),
     getAllBrands: jest.fn(),
+    updateBrand: jest.fn(),
     deleteBrand: jest.fn()
   };
 
@@ -40,6 +41,18 @@ describe('BrandsController', () => {
     const result = await controller.getAllBrands();
 
     expect(result).toBe(brands);
+  });
+
+  it('editBrand passes the id and the body to the service and returns its result directly', async () => {
+    const updatedBrand = { _id: '1', name: 'Acme 2' };
+    brandsService.updateBrand.mockResolvedValue(updatedBrand);
+
+    const result = await controller.editBrand('1', { name: 'Acme 2' });
+
+    expect(brandsService.updateBrand).toHaveBeenCalledWith('1', {
+      name: 'Acme 2'
+    });
+    expect(result).toBe(updatedBrand);
   });
 
   it('removeBrand returns the service result directly', async () => {

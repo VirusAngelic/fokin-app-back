@@ -5,7 +5,10 @@ import {
   ClassificationDocument
 } from '@/registros/classifications/schema/classification.schema';
 import { Model } from 'mongoose';
-import { AddClassificationDto } from '@/registros/classifications/dto';
+import {
+  AddClassificationDto,
+  UpdateClassificationDto
+} from '@/registros/classifications/dto';
 
 @Injectable()
 export class ClassificationsService {
@@ -23,6 +26,16 @@ export class ClassificationsService {
   async getAllClassifications() {
     const classifications = await this.classificationModel.find();
     return classifications;
+  }
+
+  async updateClassification(
+    id: string,
+    updateClassificationDto: UpdateClassificationDto
+  ) {
+    const updatedClassification = await this.classificationModel
+      .findByIdAndUpdate(id, updateClassificationDto, { new: true })
+      .exec();
+    return updatedClassification;
   }
 
   async deleteClassification(id: string) {

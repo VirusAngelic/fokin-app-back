@@ -6,6 +6,7 @@ import {
 } from '@/registros/sellers/schema/seller.schema';
 import { Model } from 'mongoose';
 import { AddSellerDto } from '@/registros/sellers/dto/add-seller.dto';
+import { UpdateSellerDto } from '@/registros/sellers/dto/update-seller.dto';
 
 @Injectable()
 export class SellersService {
@@ -22,6 +23,13 @@ export class SellersService {
   async getAllSellers() {
     const sellers = await this.sellerModel.find();
     return sellers;
+  }
+
+  async updateSeller(id: string, updateSellerDto: UpdateSellerDto) {
+    const updatedSeller = await this.sellerModel
+      .findByIdAndUpdate(id, updateSellerDto, { new: true })
+      .exec();
+    return updatedSeller;
   }
 
   async deleteSeller(id: string) {

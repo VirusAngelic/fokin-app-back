@@ -7,6 +7,7 @@ describe('ClassificationsController', () => {
   const classificationsService = {
     createClassification: jest.fn(),
     getAllClassifications: jest.fn(),
+    updateClassification: jest.fn(),
     deleteClassification: jest.fn()
   };
 
@@ -57,5 +58,20 @@ describe('ClassificationsController', () => {
     const result = await controller.removeClassification('1');
 
     expect(result).toBe(deleted);
+  });
+
+  it('editClassification forwards id and dto and returns the service result directly', async () => {
+    const updated = { _id: '1', name: 'Lighting' };
+    classificationsService.updateClassification.mockResolvedValue(updated);
+
+    const result = await controller.editClassification('1', {
+      name: 'Lighting'
+    });
+
+    expect(classificationsService.updateClassification).toHaveBeenCalledWith(
+      '1',
+      { name: 'Lighting' }
+    );
+    expect(result).toBe(updated);
   });
 });

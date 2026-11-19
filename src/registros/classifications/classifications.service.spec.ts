@@ -8,6 +8,7 @@ describe('ClassificationsService', () => {
   const classificationModel = {
     create: jest.fn(),
     find: jest.fn(),
+    findByIdAndUpdate: jest.fn(),
     findByIdAndDelete: jest.fn()
   };
 
@@ -61,5 +62,36 @@ describe('ClassificationsService', () => {
 
     expect(result).toBe(deleted);
     expect(result).not.toHaveProperty('__v');
+  });
+
+  it('updateClassification applies the partial changes and returns the updated document', async () => {
+    const updated = { _id: '1', name: 'Lighting' };
+    classificationModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(updated)
+    });
+
+    const result = await service.updateClassification('1', {
+      name: 'Lighting'
+    });
+
+    expect(classificationModel.findByIdAndUpdate).toHaveBeenCalledWith(
+      '1',
+      { name: 'Lighting' },
+      { new: true }
+    );
+    expect(result).toBe(updated);
+    expect(result).not.toHaveProperty('__v');
+  });
+
+  it('updateClassification returns null when the id does not exist', async () => {
+    classificationModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null)
+    });
+
+    const result = await service.updateClassification('missing', {
+      name: 'x'
+    });
+
+    expect(result).toBeNull();
   });
 });

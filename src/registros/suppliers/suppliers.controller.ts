@@ -6,11 +6,14 @@ import {
   HttpCode,
   HttpException,
   HttpStatus,
+  Param,
+  Patch,
   Post,
   Query
 } from '@nestjs/common';
 import { SuppliersService } from './suppliers.service';
 import { AddSupplierDto } from '@/registros/suppliers/dto/add-supplier.dto';
+import { UpdateSupplierDto } from '@/registros/suppliers/dto/update-supplier.dto';
 
 @Controller('suppliers')
 export class SuppliersController {
@@ -27,6 +30,14 @@ export class SuppliersController {
         HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
+  }
+
+  @Patch(':id')
+  editSupplier(
+    @Param('id') id: string,
+    @Body() updateSupplierDto: UpdateSupplierDto
+  ) {
+    return this.suppliersService.updateSupplier(id, updateSupplierDto);
   }
 
   @Delete('/delete')

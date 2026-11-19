@@ -8,6 +8,7 @@ describe('SellersService', () => {
   const sellerModel = {
     create: jest.fn(),
     find: jest.fn(),
+    findByIdAndUpdate: jest.fn(),
     findByIdAndDelete: jest.fn()
   };
 
@@ -46,6 +47,30 @@ describe('SellersService', () => {
     const result = await service.getAllSellers();
 
     expect(result).toBe(sellers);
+  });
+
+  it('updateSeller updates by id and returns the updated document (new: true)', async () => {
+    const updated = { _id: '1', nombre: 'Juan 2' };
+    sellerModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(updated)
+    });
+
+    const result = await service.updateSeller('1', { nombre: 'Juan 2' });
+
+    expect(sellerModel.findByIdAndUpdate).toHaveBeenCalledWith(
+      '1',
+      { nombre: 'Juan 2' },
+      { new: true }
+    );
+    expect(result).toBe(updated);
+  });
+
+  it('updateSeller returns null when the id does not exist', async () => {
+    sellerModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null)
+    });
+
+    expect(await service.updateSeller('missing', { nombre: 'x' })).toBeNull();
   });
 
   it('deleteSeller returns the deleted document when found', async () => {

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { SuppliersService } from './suppliers.service';
 import { SuppliersController } from './suppliers.controller';
 import { MongooseModule } from '@nestjs/mongoose';
+import { Brand, BrandSchema } from '@/registros/brands/schema/brand.schema';
 import {
   Suppliers,
   SuppliersSchema
@@ -10,7 +11,8 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Suppliers.name, schema: SuppliersSchema }
+      { name: Suppliers.name, schema: SuppliersSchema },
+      { name: Brand.name, schema: BrandSchema }
     ])
   ],
   controllers: [SuppliersController],

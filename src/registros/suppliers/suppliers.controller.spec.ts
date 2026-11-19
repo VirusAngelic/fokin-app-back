@@ -6,6 +6,7 @@ describe('SuppliersController', () => {
   let controller: SuppliersController;
   const suppliersService = {
     createSupplier: jest.fn(),
+    updateSupplier: jest.fn(),
     deleteSupplier: jest.fn(),
     getAllSuppliers: jest.fn()
   };
@@ -55,5 +56,17 @@ describe('SuppliersController', () => {
     const result = await controller.deleteSuppliers('1');
 
     expect(result).toBe('1');
+  });
+
+  it('editSupplier passes the id and the body to the service and returns its result directly', async () => {
+    const updated = { _id: '1', name: 'Acme 2' };
+    suppliersService.updateSupplier.mockResolvedValue(updated);
+
+    const result = await controller.editSupplier('1', { name: 'Acme 2' });
+
+    expect(suppliersService.updateSupplier).toHaveBeenCalledWith('1', {
+      name: 'Acme 2'
+    });
+    expect(result).toBe(updated);
   });
 });

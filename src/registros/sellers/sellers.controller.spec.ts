@@ -8,6 +8,7 @@ describe('SellersController', () => {
   const sellersService = {
     createSeller: jest.fn(),
     getAllSellers: jest.fn(),
+    updateSeller: jest.fn(),
     deleteSeller: jest.fn()
   };
 
@@ -54,6 +55,26 @@ describe('SellersController', () => {
     const result = await controller.getAllSellers();
 
     expect(result).toBe(sellers);
+  });
+
+  it('editSeller passes the id and the body to the service and returns its result directly', async () => {
+    const updatedSeller = { _id: '1', nombre: 'Juan 2' };
+    sellersService.updateSeller.mockResolvedValue(updatedSeller);
+
+    const result = await controller.editSeller('1', { nombre: 'Juan 2' });
+
+    expect(sellersService.updateSeller).toHaveBeenCalledWith('1', {
+      nombre: 'Juan 2'
+    });
+    expect(result).toBe(updatedSeller);
+  });
+
+  it('editSeller throws a real HttpException when the service fails', async () => {
+    sellersService.updateSeller.mockRejectedValue(new Error('boom'));
+
+    await expect(controller.editSeller('1', {})).rejects.toMatchObject({
+      status: HttpStatus.INTERNAL_SERVER_ERROR
+    });
   });
 
   it('removeSeller returns the deleted document directly', async () => {

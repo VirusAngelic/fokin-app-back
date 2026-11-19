@@ -5,11 +5,14 @@ import {
   Get,
   HttpException,
   HttpStatus,
+  Param,
+  Patch,
   Post,
   Query
 } from '@nestjs/common';
 import { SellersService } from './sellers.service';
 import { AddSellerDto } from '@/registros/sellers/dto/add-seller.dto';
+import { UpdateSellerDto } from '@/registros/sellers/dto/update-seller.dto';
 
 @Controller('sellers')
 export class SellersController {
@@ -33,6 +36,20 @@ export class SellersController {
     } catch (error) {
       throw new HttpException(
         error.message || 'Error getting sellers',
+        HttpStatus.INTERNAL_SERVER_ERROR
+      );
+    }
+  }
+  @Patch(':id')
+  async editSeller(
+    @Param('id') id: string,
+    @Body() updateSellerDto: UpdateSellerDto
+  ) {
+    try {
+      return await this.sellersService.updateSeller(id, updateSellerDto);
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error updating seller',
         HttpStatus.INTERNAL_SERVER_ERROR
       );
     }

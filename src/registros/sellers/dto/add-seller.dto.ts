@@ -5,10 +5,10 @@ export class AddSellerDto {
   nombre: string;
 
   @IsString()
-  apellidoPaterno: string;
+  apellido_paterno: string;
 
   @IsString()
-  apellidoMaterno: string;
+  apellido_materno: string;
 
   @IsString()
   telefono: string;

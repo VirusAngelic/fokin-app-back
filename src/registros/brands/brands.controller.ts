@@ -1,6 +1,15 @@
-import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query
+} from '@nestjs/common';
 import { BrandsService } from './brands.service';
-import { AddBrandDto } from '@/registros/brands/dto';
+import { AddBrandDto, UpdateBrandDto } from '@/registros/brands/dto';
 
 @Controller('brands')
 export class BrandsController {
@@ -14,6 +23,11 @@ export class BrandsController {
   @Get()
   getAllBrands() {
     return this.brandsService.getAllBrands();
+  }
+
+  @Patch(':id')
+  editBrand(@Param('id') id: string, @Body() updateBrandDto: UpdateBrandDto) {
+    return this.brandsService.updateBrand(id, updateBrandDto);
   }
 
   @Delete('/delete')

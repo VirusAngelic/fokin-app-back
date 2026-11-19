@@ -1,6 +1,18 @@
-import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query
+} from '@nestjs/common';
 import { ClassificationsService } from './classifications.service';
-import { AddClassificationDto } from '@/registros/classifications/dto';
+import {
+  AddClassificationDto,
+  UpdateClassificationDto
+} from '@/registros/classifications/dto';
 
 @Controller('classifications')
 export class ClassificationsController {
@@ -18,6 +30,17 @@ export class ClassificationsController {
   @Get()
   getAllClassification() {
     return this.classificationsService.getAllClassifications();
+  }
+
+  @Patch(':id')
+  editClassification(
+    @Param('id') id: string,
+    @Body() updateClassificationDto: UpdateClassificationDto
+  ) {
+    return this.classificationsService.updateClassification(
+      id,
+      updateClassificationDto
+    );
   }
 
   @Delete('/delete')

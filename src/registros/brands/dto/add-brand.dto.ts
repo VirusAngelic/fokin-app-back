@@ -1,4 +1,4 @@
-import { IsString, IsUrl } from 'class-validator';
+import { IsString } from 'class-validator';
 
 export class AddBrandDto {
   @IsString()
@@ -6,7 +6,4 @@ export class AddBrandDto {
 
   @IsString()
   name: string;
-
-  @IsUrl()
-  website: string;
 }
