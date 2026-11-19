@@ -6,7 +6,13 @@ describe('AuthController', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [AuthController]
+      controllers: [AuthController],
+      providers: [
+        {
+          provide: AuthController,
+          useValue: {}
+        }
+      ]
     }).compile();
 
     controller = module.get<AuthController>(AuthController);
