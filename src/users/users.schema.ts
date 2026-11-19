@@ -3,6 +3,11 @@ import { HydratedDocument } from 'mongoose';
 
 export type UserDocument = HydratedDocument<User>;
 
+export enum UserRole {
+  Admin = 'admin',
+  User = 'user'
+}
+
 @Schema({
   timestamps: { createdAt: 'dateCreated', updatedAt: 'lastModified' }
 })
@@ -10,13 +15,13 @@ export class User {
   @Prop()
   sellerId: string;
 
-  @Prop()
+  @Prop({ unique: true })
   userName: string;
 
-  @Prop()
+  @Prop({ unique: true })
   sellerEmail: string;
 
-  @Prop()
+  @Prop({ select: false })
   password: string;
 
   @Prop()
@@ -31,7 +36,10 @@ export class User {
   @Prop()
   isActive: boolean;
 
-  @Prop()
+  @Prop({ type: String, enum: Object.values(UserRole), default: UserRole.User })
+  role: UserRole;
+
+  @Prop({ select: false })
   PIN: string;
 }
 export const UserSchema = SchemaFactory.createForClass(User);
