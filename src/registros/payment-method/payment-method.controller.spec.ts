@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { HttpException, HttpStatus } from '@nestjs/common';
+import { HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
 import { PaymentMethodController } from './payment-method.controller';
 import { PaymentMethodService } from './payment-method.service';
 
@@ -8,6 +8,7 @@ describe('PaymentMethodController', () => {
   const paymentMethodService = {
     createPaymentMethod: jest.fn(),
     getAllPaymentMethods: jest.fn(),
+    updatePaymentMethod: jest.fn(),
     deletePaymentMethod: jest.fn()
   };
 
@@ -77,5 +78,27 @@ describe('PaymentMethodController', () => {
     await expect(controller.removePayment('missing-id')).rejects.toThrow(
       HttpException
     );
+  });
+
+  it('editPayment passes id and body to the service and returns its result directly', async () => {
+    const updated = { _id: '1', active: false };
+    paymentMethodService.updatePaymentMethod.mockResolvedValue(updated);
+
+    const result = await controller.editPayment('1', { active: false });
+
+    expect(paymentMethodService.updatePaymentMethod).toHaveBeenCalledWith('1', {
+      active: false
+    });
+    expect(result).toBe(updated);
+  });
+
+  it('editPayment keeps the 404 of the service instead of turning it into a 500', async () => {
+    paymentMethodService.updatePaymentMethod.mockRejectedValue(
+      new NotFoundException('nope')
+    );
+
+    await expect(controller.editPayment('x', {})).rejects.toMatchObject({
+      status: HttpStatus.NOT_FOUND
+    });
   });
 });

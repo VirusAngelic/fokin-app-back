@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { PaymentMethodService } from './payment-method.service';
 import { PaymentMethod } from '@/registros/payment-method/schema/payment-method.schema';
@@ -8,6 +9,7 @@ describe('PaymentMethodService', () => {
   const paymentMethodModel = {
     create: jest.fn(),
     find: jest.fn(),
+    findByIdAndUpdate: jest.fn(),
     findByIdAndDelete: jest.fn()
   };
 
@@ -49,6 +51,32 @@ describe('PaymentMethodService', () => {
     const result = await service.getAllPaymentMethods();
 
     expect(result).toBe(paymentMethods);
+  });
+
+  it('updatePaymentMethod updates by id with new: true and can toggle active', async () => {
+    const updated = { _id: '1', active: false };
+    paymentMethodModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(updated)
+    });
+
+    const result = await service.updatePaymentMethod('1', { active: false });
+
+    expect(paymentMethodModel.findByIdAndUpdate).toHaveBeenCalledWith(
+      '1',
+      { active: false },
+      { new: true }
+    );
+    expect(result).toBe(updated);
+  });
+
+  it('updatePaymentMethod throws NotFoundException when the id does not exist', async () => {
+    paymentMethodModel.findByIdAndUpdate.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null)
+    });
+
+    await expect(
+      service.updatePaymentMethod('missing-id', { name: 'x' })
+    ).rejects.toThrow(NotFoundException);
   });
 
   it('deletePaymentMethod returns the deleted document when found', async () => {
