@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Delete, Query } from '@nestjs/common';
+import { Controller } from '@nestjs/common';
 import { RegistrosService } from './registros.service';
 
 @Controller('registros')

@@ -1,10 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { AddPaymentMethodDto } from '@/registros/payment-method/dto';
-import { GenericResponseInterface } from '@/shared/response/generic-response.interface';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  AddPaymentMethodDto,
+  UpdatePaymentMethodDto
+} from '@/registros/payment-method/dto';
 import { InjectModel } from '@nestjs/mongoose';
 import {
   PaymentMethod,
-  PaymentMethodDocument,
+  PaymentMethodDocument
 } from '@/registros/payment-method/schema/payment-method.schema';
 import { Model } from 'mongoose';
 
@@ -12,46 +14,31 @@ import { Model } from 'mongoose';
 export class PaymentMethodService {
   constructor(
     @InjectModel(PaymentMethod.name)
-    private readonly paymentMethodModel: Model<PaymentMethodDocument>,
+    private readonly paymentMethodModel: Model<PaymentMethodDocument>
   ) {}
 
-  /**
-   * Create a payment method
-   * @param addPaymentMethod- DTO with the data to create a payment method
-   */
   async createPaymentMethod(addPaymentMethod: AddPaymentMethodDto) {
-    const createdPaymentMethod = await this.paymentMethodModel.create(
-      addPaymentMethod,
-    );
-    if (createdPaymentMethod === null) {
-      const bodyResponse: GenericResponseInterface = {
-        status: 0,
-        message: 'Error creating payment method',
-        data: null,
-      };
-      bodyResponse.status = 500;
-      return bodyResponse;
-    }
+    const createdPaymentMethod =
+      await this.paymentMethodModel.create(addPaymentMethod);
+    return createdPaymentMethod;
   }
 
   async getAllPaymentMethods() {
     const paymentMethods = await this.paymentMethodModel.find();
-    if (paymentMethods === null) {
-      const bodyResponse: GenericResponseInterface = {
-        status: 0,
-        message: 'Error getting payment methods',
-        data: null,
-      };
-      bodyResponse.status = 500;
-      return bodyResponse;
+    return paymentMethods;
+  }
+
+  async updatePaymentMethod(
+    id: string,
+    updatePaymentMethod: UpdatePaymentMethodDto
+  ) {
+    const updatedPaymentMethod = await this.paymentMethodModel
+      .findByIdAndUpdate(id, updatePaymentMethod, { new: true })
+      .exec();
+    if (updatedPaymentMethod === null) {
+      throw new NotFoundException(`Payment method with id ${id} not found`);
     }
-    const bodyResponse: GenericResponseInterface = {
-      status: 0,
-      message: 'Payment methods obtained successfully',
-      data: paymentMethods,
-    };
-    bodyResponse.status = 200;
-    return bodyResponse;
+    return updatedPaymentMethod;
   }
 
   async deletePaymentMethod(id: string) {
@@ -59,13 +46,8 @@ export class PaymentMethodService {
       .findByIdAndDelete(id)
       .exec();
     if (deletedPaymentMethod === null) {
-      const bodyResponse: GenericResponseInterface = {
-        status: 0,
-        message: 'Error deleting payment method',
-        data: null,
-      };
-      bodyResponse.status = 500;
-      return bodyResponse;
+      throw new Error(`Payment method with id ${id} not found`);
     }
+    return deletedPaymentMethod;
   }
 }

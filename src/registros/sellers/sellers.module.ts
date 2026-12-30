@@ -9,11 +9,11 @@ import { MongooseModule } from '@nestjs/mongoose';
     MongooseModule.forFeature([
       {
         name: Seller.name,
-        schema: SellerSchema,
-      },
-    ]),
+        schema: SellerSchema
+      }
+    ])
   ],
   controllers: [SellersController],
-  providers: [SellersService],
+  providers: [SellersService]
 })
 export class SellersModule {}

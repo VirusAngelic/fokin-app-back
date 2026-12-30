@@ -1,0 +1,10 @@
+# Normaliza finales de linea a LF en el repo y en el working tree
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.xlsx binary
+*.pdf binary

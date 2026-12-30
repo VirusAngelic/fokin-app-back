@@ -1,4 +1,4 @@
-import { IsString } from 'class-validator';
+import { IsObject, IsOptional, IsString } from 'class-validator';
 
 export class AddClassificationDto {
   @IsString()
@@ -6,4 +6,8 @@ export class AddClassificationDto {
 
   @IsString()
   description: string;
+
+  @IsOptional()
+  @IsObject()
+  properties: Record<string, string>;
 }

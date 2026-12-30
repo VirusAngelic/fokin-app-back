@@ -4,7 +4,7 @@ import { ClassificationsController } from './classifications.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import {
   Classification,
-  ClassificationSchema,
+  ClassificationSchema
 } from '@/registros/classifications/schema/classification.schema';
 
 @Module({
@@ -12,11 +12,11 @@ import {
     MongooseModule.forFeature([
       {
         name: Classification.name,
-        schema: ClassificationSchema,
-      },
-    ]),
+        schema: ClassificationSchema
+      }
+    ])
   ],
   controllers: [ClassificationsController],
-  providers: [ClassificationsService],
+  providers: [ClassificationsService]
 })
 export class ClassificationsModule {}
