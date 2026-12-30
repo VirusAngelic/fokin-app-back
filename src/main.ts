@@ -17,7 +17,8 @@ const corsConfig = {
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter(),
+    // Images go in the JSON body as base64 (1 MB image = ~1.4 MB of text).
+    new FastifyAdapter({ bodyLimit: 2 * 1024 * 1024 }),
     { logger: ['error', 'warn', 'log', 'debug'] }
   );
 
