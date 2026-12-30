@@ -1,9 +1,6 @@
 import * as QRCode from 'qrcode';
 
-export async function GenerateProductQrCode(data: { id: string }) {
-  console.log(data);
-  const id = data.id;
-  const buffer = await QRCode.toBuffer(id);
-  console.log('QR code generated successfully');
-  return buffer;
+/** QR image (PNG buffer) whose content is the product's UUID. */
+export async function GenerateProductQrCode(data: { uuid: string }) {
+  return await QRCode.toBuffer(data.uuid);
 }

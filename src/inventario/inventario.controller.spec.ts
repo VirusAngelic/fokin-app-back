@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { HttpException, HttpStatus } from '@nestjs/common';
+import { BadRequestException, HttpException, HttpStatus } from '@nestjs/common';
 import { InventoryController } from './inventario.controller';
 import { InventarioService } from './inventario.service';
 
@@ -11,6 +11,9 @@ describe('InventarioController', () => {
     findOne: jest.fn(),
     update: jest.fn(),
     remove: jest.fn(),
+    listImages: jest.fn(),
+    addImage: jest.fn(),
+    removeImage: jest.fn(),
     generateQrCode: jest.fn()
   };
 
@@ -35,6 +38,16 @@ describe('InventarioController', () => {
     const result = await controller.registerProduct({ name: 'Widget' } as any);
 
     expect(result).toBe(createdProduct);
+  });
+
+  it('registerProduct keeps the status of an HttpException from the service', async () => {
+    inventarioService.registerProduct.mockRejectedValue(
+      new BadRequestException('Missing values for properties: color')
+    );
+
+    await expect(controller.registerProduct({} as any)).rejects.toThrow(
+      BadRequestException
+    );
   });
 
   it('registerProduct throws a real HttpException when the service fails, instead of a 200/201 with status:500 in the body', async () => {
